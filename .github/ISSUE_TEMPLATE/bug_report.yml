@@ -1,0 +1,19 @@
+name: Bug report
+description: Report unexpected behavior with a synthetic example.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: Remove keys, meeting links, audio, and personal information before posting.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the browser, OS, commit, and deployment type.

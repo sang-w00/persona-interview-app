@@ -1,0 +1,20 @@
+.interview-archive { min-width: 0; }
+.interview-archive h2 { margin: 0 0 1rem; }
+.archive-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.archive-toolbar input { flex: 1 1 12rem; min-width: 0; max-width: 30rem; }
+.archive-toolbar .mini { display: inline-flex; align-items: center; gap: .3rem; }
+.archive-list { list-style: none; padding: 0; margin: .8rem 0; max-height: 24rem; overflow: auto; }
+.archive-list li + li { border-top: 1px solid var(--line); }
+.archive-list button { width: 100%; display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; gap: .75rem; background: transparent; color: inherit; text-align: left; padding: .8rem .4rem; border: 0; cursor: pointer; }
+.archive-list button:hover, .archive-list button:focus-visible { background: var(--app-soft); }
+.archive-list button span { overflow-wrap: anywhere; }
+.archive-list button > span > * { display: block; }
+.archive-list small, .archive-detail > p, .archive-feedback > small { color: var(--muted); }
+.archive-state { text-align: right; }
+.archive-detail { min-width: 0; }
+.archive-content { max-height: min(62vh, 42rem); overflow: auto; padding: .75rem .5rem; overflow-wrap: anywhere; }
+.archive-feedback { display: grid; gap: .75rem; }
+.archive-feedback h4 { margin: 0 0 .4rem; }
+.archive-feedback p { white-space: pre-wrap; }
+.archive-feedback ul { padding-inline-start: 1.2rem; }
+.archive-operations > summary { cursor: pointer; padding: .75rem 0; font-weight: 600; }

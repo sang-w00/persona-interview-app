@@ -1,0 +1,17 @@
+# systemd unit example for the GPU box. Copy to /etc/systemd/system/, edit User/paths, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now analysis-worker
+[Unit]
+Description=persona-interview analysis worker (local STT + acoustic features)
+After=network.target
+
+[Service]
+User=ubuntu
+WorkingDirectory=/opt/persona-interview-app/analysis-worker
+EnvironmentFile=/opt/persona-interview-app/analysis-worker/.env
+Environment=HF_HUB_OFFLINE=1
+ExecStart=/opt/persona-interview-app/analysis-worker/.venv/bin/python worker.py --host 127.0.0.1 --port 7871
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

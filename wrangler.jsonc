@@ -1,0 +1,7 @@
+{
+  "name": "persona-interview",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-11-10",
+  "compatibility_flags": ["nodejs_compat"],
+  "d1_databases": [{ "binding": "DB", "database_name": "persona-interview-local", "database_id": "local", "migrations_dir": "drizzle" }]
+}

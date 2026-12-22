@@ -1,0 +1,19 @@
+[Unit]
+Description=Persona Interview Linux API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+Environment=NODE_ENV=production
+WorkingDirectory=%h/persona-interview-app
+ExecStart=/usr/bin/node --env-file=%h/persona-interview-app/.deploy/backend.env --import tsx server/index.ts
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=40
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

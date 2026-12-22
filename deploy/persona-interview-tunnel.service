@@ -1,0 +1,16 @@
+[Unit]
+Description=Persona Interview HTTPS development tunnel
+After=network-online.target persona-interview-api.service
+Wants=network-online.target persona-interview-api.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/cloudflared tunnel --no-autoupdate --url http://127.0.0.1:8793 --protocol http2
+Restart=on-failure
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,42 @@
+.vercel/
+node_modules/
+dist/
+.data/
+.env*
+!.env.example
+test-results/
+test-results-split/
+playwright-report/
+.wrangler/
+public/pdfjs/
+nonverbal/harness/public/
+
+dist-pages/
+.deploy/
+
+# analysis worker (python)
+analysis-worker/.venv/
+__pycache__/
+*.pyc
+
+# harness experiments: regenerable audio and run outputs (summaries live in experiments/README.md)
+experiments/mock-interviews/
+experiments/results/
+
+public/studio-vision/
+
+# Private server configuration and local participant artifacts
+*.env
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.db
+*.pem
+*.key
+*.log
+*.wav
+*.webm
+*.mp4
+*.har
+.pytest_cache/
+.venv/

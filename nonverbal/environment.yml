@@ -1,0 +1,22 @@
+# Optional environment for offline camera analysis
+#   conda env create -f nonverbal/environment.yml
+#   conda activate persona-nonverbal
+# Node runs the web harness. Python is only needed for offline calibration
+# and model comparisons. Use conda-forge on installations without defaults.
+name: persona-nonverbal
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - nodejs=22
+  - numpy
+  - pandas
+  - scipy
+  - matplotlib
+  - jupyterlab
+  - pip
+  - pip:
+      - mediapipe>=0.10.21
+      - opencv-python-headless
+      - statsmodels   # fleiss_kappa

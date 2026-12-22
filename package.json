@@ -1,0 +1,57 @@
+{
+  "name": "persona-interview",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"tsx watch --env-file-if-exists=.env.local server/index.ts\" \"vite --host 127.0.0.1\"",
+    "start": "NODE_ENV=production tsx --env-file-if-exists=.env.local server/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "tsx --test tests/*.test.ts nonverbal/tests/*.test.ts",
+    "test:e2e": "playwright test",
+    "smoke:production": "tsx scripts/smoke-production.ts",
+    "build": "tsc --noEmit && node scripts/prepare-pdf-assets.mjs && vite build && node scripts/build-worker.mjs",
+    "predev": "node scripts/prepare-pdf-assets.mjs && npm run studio:vision",
+    "preview:worker": "wrangler dev --local --port 8794",
+    "build:pages": "tsc --noEmit && node scripts/prepare-pdf-assets.mjs && npm run studio:vision && vite build --mode pages --outDir dist-pages",
+    "start:api": "NODE_ENV=production tsx --env-file-if-exists=.env.local server/index.ts",
+    "test:e2e:split": "PERSONA_SPLIT_E2E=1 playwright test --config playwright.split.config.ts",
+    "nonverbal:assets": "node nonverbal/scripts/prepare-mediapipe-assets.mjs",
+    "nonverbal:harness": "npm run nonverbal:assets && vite --config nonverbal/harness/vite.config.ts",
+    "studio:vision": "node nonverbal/scripts/prepare-mediapipe-assets.mjs --app"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "fast-xml-parser": "^5.3.0",
+    "fflate": "^0.8.2",
+    "lucide-react": "^0.577.0",
+    "pdf-parse": "^2.4.5",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.0",
+    "pdfjs-dist": "5.4.296",
+    "@mediapipe/tasks-vision": "1.1.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.56.0",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.19.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "concurrently": "^9.2.1",
+    "eslint": "^10.14.0",
+    "globals": "^16.5.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.46.0",
+    "vite": "^7.3.0",
+    "esbuild": "0.28.2",
+    "wrangler": "^4.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+name: Feature request
+description: Propose an improvement to interview practice.
+title: "[Feature] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Which practice scenario is difficult today?
+      description: Use synthetic examples without participant data.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What should change and how would you test it?
+    validations:
+      required: true

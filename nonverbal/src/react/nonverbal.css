@@ -1,0 +1,26 @@
+/* Use shared application variables for camera components. */
+.nv-box { display: flex; flex-direction: column; gap: 12px; }
+.nv-box .nv-consent { display: flex; gap: 8px; align-items: flex-start; font-size: 13px; line-height: 1.6; }
+.nv-box .nv-consent input { margin-top: 4px; }
+.nv-stage { width: 100%; max-width: 420px; }
+.nv-stage:empty { display: none; }
+.nv-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.nv-note { font-size: 12px; line-height: 1.7; color: var(--app-sub); margin: 0; }
+.nv-note.ok { color: var(--app-accent); }
+.nv-note.bad { color: var(--bad); }
+.nv-panel { margin: 18px auto 0; max-width: 980px; width: 100%; padding: 22px; }
+.nv-cols { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.nv-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+.nv-stats .tag { font-size: 11px; }
+.nv-events { width: 100%; border-collapse: collapse; font-size: 12px; }
+.nv-events th, .nv-events td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--app-line); vertical-align: middle; }
+.nv-events th { color: var(--app-sub); font-weight: 500; }
+.nv-events .sev-improve { color: var(--bad); font-weight: 600; }
+.nv-events .sev-caution { color: var(--warn, #b7791f); }
+.nv-events img { width: 96px; border-radius: 6px; cursor: zoom-in; display: block; }
+.nv-review { margin-top: 18px; display: flex; flex-direction: column; gap: 14px; }
+.nv-session { border: 1px solid var(--app-line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.nv-session h4 { margin: 0; font-size: 13px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.nv-big { position: fixed; inset: 0; background: rgba(0, 0, 0, .75); display: flex; align-items: center; justify-content: center; z-index: 50; padding: 16px; }
+.nv-big img { max-width: min(960px, 100%); max-height: 90vh; border-radius: 8px; }
+@media (max-width: 760px) { .nv-cols { grid-template-columns: minmax(0, 1fr); } }
